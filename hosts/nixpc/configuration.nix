@@ -11,9 +11,20 @@
 
   networking.hostName = "nixpc";
 
-  boot.loader.systemd-boot.enable = true;
+  # Boot Loader Settings
+  boot.loader.systemd-boot.enable = false;
   boot.loader.timeout = 10;
   boot.loader.efi.canTouchEfiVariables = true;
+
+  boot.loader.limine = {
+    enable = true;
+    maxGenerations = 10;
+    extraEntries = ''
+      /Windows
+      protocol: efi
+      path: uuid(fd052390-0d0c-436a-a0b9-b07b766cba1c):/EFI/Microsoft/Boot/bootmgfw.efi
+    '';
+  };
 
   hardware.graphics = {
     enable = true;
